@@ -58,11 +58,20 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
   color: var(--text);
   white-space: nowrap;
+}
+
+.nav-brand-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }
@@ -141,18 +150,26 @@ button { font-family: inherit; cursor: pointer; }
 
 .hero-top {
   text-align: center;
-  max-width: 980px;
+  max-width: 1020px;
   margin: 0 auto;
 }
 
 .paper-title {
-  margin: 0 0 8px;
-  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+  margin: 0 0 10px;
+  font-size: clamp(2.05rem, 3.45vw, 2.95rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
   color: var(--text);
   text-wrap: balance;
+}
+
+.title-icon {
+  display: inline-block;
+  width: 0.96em;
+  height: 0.96em;
+  vertical-align: -0.14em;
+  margin-right: 0.16em;
 }
 
 .venue-line {
