@@ -156,12 +156,15 @@ button { font-family: inherit; cursor: pointer; }
 
 .paper-title {
   margin: 0 0 10px;
-  font-size: clamp(2.05rem, 3.45vw, 2.95rem);
+  font-size: clamp(1.85rem, 3.25vw, 2.85rem);
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.028em;
   color: var(--text);
-  text-wrap: balance;
+}
+
+.title-br {
+  display: inline;
 }
 
 .title-icon {
@@ -946,6 +949,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 780px) {
+  .title-br { display: none; }
   .nav-toggle { display: inline-flex; align-items: center; }
   .nav-links {
     display: none;
