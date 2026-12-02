@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound2Place: Learning Gentle and Stable Robotic Placement from Contact Audio Rewards</title>
+  <meta name="description" content="Sound2Place uses contact audio as a shared reward interface for gentle and stable robotic placement across simulation and the real world (AAAI 2027)." />
+  <meta property="og:image" content="static/images/fig2_overview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Sound2Place</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">Menu</button>
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#video">Video</a>
+        <a class="nav-link" href="#abstract">Abstract</a>
+        <a class="nav-link" href="#method">Method</a>
+        <a class="nav-link" href="#real-world">Real-World</a>
+        <a class="nav-link" href="#occlusion">Occlusion</a>
+        <a class="nav-link" href="#recaudio">ReCAudio</a>
+        <a class="nav-link" href="#results">Results</a>
+        <a class="nav-link" href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero, Overview & Single-Row Highlights -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <h1 class="paper-title">Sound2Place: Learning Gentle and Stable Robotic Placement from Contact Audio Rewards</h1>
+          <p class="venue-line">AAAI 2027</p>
+
+          <div class="authors-block">
+            <div class="author-list">
+              <span class="author-item">Chenyu Wang<sup>1</sup></span>
+              <span class="author-item">Yidi Li<sup>1,&#9993;</sup></span>
+              <span class="author-item">Liang Qin<sup>2</sup></span>
+              <span class="author-item">Yi Shi<sup>1</sup></span>
+              <span class="author-item">Yanwen Guo<sup>3</sup></span>
+              <span class="author-item">Dimitrios Kanoulas<sup>4,5</sup></span>
+              <span class="author-item">Weiwei Wan<sup>2</sup></span>
+              <span class="author-item">Kensuke Harada<sup>2</sup></span>
+            </div>
+            <div class="affiliations-list">
+              <span><sup>1</sup>Taiyuan University of Technology</span>
+              <span><sup>2</sup>Osaka University</span>
+              <span><sup>3</sup>Nanjing University</span>
+              <span><sup>4</sup>University College London</span>
+              <span><sup>5</sup>Archimedes / Athena RC</span>
+              <span><sup>&#9993;</sup>Corresponding author</span>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <!-- Replace href="#" with camera-ready Paper PDF URL -->
+            <a class="btn-pill" href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2 5 5h-5V4zM8.5 13h1.6c1 0 1.6.6 1.6 1.5S11.1 16 10.1 16H9.5v1.5H8.5V13zm1 2.1h.6c.4 0 .6-.2.6-.6s-.2-.6-.6-.6h-.6v1.2zm3-2.1h1.5c1.3 0 2.1.8 2.1 2.2s-.8 2.3-2.1 2.3h-1.5V13zm1 3.6h.5c.7 0 1.1-.5 1.1-1.4s-.4-1.3-1.1-1.3h-.5v2.7z"/>
+              </svg>
+              <span>Paper</span>
+            </a>
+            <!-- Replace href="#" with GitHub Code URL -->
+            <a class="btn-pill" href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+              </svg>
+              <span>Code</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img class="teaser-img" src="static/images/fig2_overview.png" alt="Overview of Sound2Place" />
+          <figcaption class="figure-caption">
+            <strong>Overview of Sound2Place.</strong> ReCAudio generates reward-consistent contact audio for gentle-to-stable policy learning in simulation, and the nominal policy undergoes bounded residual adaptation using the same real-world contact audio reward.
+          </figcaption>
+        </figure>
+
+        <div class="facts-bar" aria-label="Key results summary">
+          <div class="fact-cell"><span class="fact-val">95.0%</span><span class="fact-lbl">Sim Physics-Verified</span></div>
+          <div class="fact-cell"><span class="fact-val">91.1–93.3%</span><span class="fact-lbl">Real-World Overall</span></div>
+          <div class="fact-cell"><span class="fact-val">82.2–88.9%</span><span class="fact-lbl">Visual Occlusion</span></div>
+          <div class="fact-cell"><span class="fact-val">1.61 ms</span><span class="fact-lbl">Real Audio Onset MAE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Video -->
+    <section id="video" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Video Overview</h2>
+          <span class="section-meta">4:51 &middot; 720p &middot; Contact Audio</span>
+        </div>
+        <div class="demo-video-frame">
+          <video class="demo-video-el audio-video" controls playsinline preload="metadata" poster="static/videos/posters/full_demo.jpg">
+            <source src="static/videos/full_demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Abstract</h2>
+        </div>
+        <p class="abstract-text">
+          Robotic placement requires not only reaching a feasible pose but also limiting the initial contact impact and suppressing post-release rebound and rocking. These transient contact dynamics are difficult to assess reliably from vision alone. To this end, we propose Sound2Place, a framework that uses contact audio as a shared reward interface for learning gentle and stable placement across simulation and the real world. The proposed contact audio reward evaluates complete placement waveforms using impact loudness, the number of valid contact events, and tail acoustic energy. To make this reward available in simulation, we develop ReCAudio, a reward-consistent contact audio generator that preserves reward-relevant timing and loudness through modulation conditioned on contact timing and release height, auxiliary onset supervision, and impact-loudness calibration. Sound2Place further employs gentle-to-stable policy learning, which keeps the reward unchanged while progressively expanding the controllable action dimensions. Generated audio is used only for reward computation in simulation, whereas real microphone recordings provide the same reward during real-world residual adaptation. Experiments in simulation and on a real robot show that the audio-trained policy achieves 95.0% overall success under an independent physics-based criterion in simulation and 91.11–93.33% real-world overall success across four object categories under the audio-based criterion, while remaining robust under visual occlusion.
+        </p>
+      </div>
+    </section>
+
+    <!-- Method (Plain, Formula-Free, Key Figure Only) -->
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Method</h2>
+          <span class="section-meta">Shared Contact-Audio Reward &middot; ReCAudio &middot; Gentle-to-Stable Learning</span>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">01</span><h3 class="step-title">Contact Audio Reward</h3></div>
+            <p class="step-desc">Evaluates every placement directly from impact loudness, valid contact-event count, and post-release tail energy—using one shared reward across simulation and a real tabletop microphone.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">02</span><h3 class="step-title">ReCAudio Synthesis</h3></div>
+            <p class="step-desc">Conditions a pretrained audio generator on contact timing and release height with auxiliary onset supervision and loudness calibration so simulated rollouts yield reward-accurate audio.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-head"><span class="step-num">03</span><h3 class="step-title">Gentle-to-Stable &amp; Residual Transfer</h3></div>
+            <p class="step-desc">First learns soft vertical release, then unlocks full wrist orientation under the same reward to eliminate rebound and rocking, followed by bounded residual adaptation on physical hardware.</p>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img class="zoomable-figure" src="static/images/fig3_recaudio.png" alt="Overview of ReCAudio architecture" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>ReCAudio Architecture.</strong> Event-aware loudness modulation (EALM), auxiliary onset supervision (COH, removed at inference), and event loudness calibration (ELC) preserve reward-critical timing and impact loudness in simulation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Real-World Placement -->
+    <section id="real-world" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Real-World Placement</h2>
+          <span class="section-meta">DOBOT CR5-A &middot; Audio-Reward Residual Adaptation (A &rarr; A)</span>
+        </div>
+        <div class="real-grid">
+          <article class="real-card">
+            <div class="real-card-head">
+              <div class="obj-title-wrap"><img class="obj-avatar" src="static/images/object_bowl.jpg" alt="" /><span class="obj-name">Round Bowl</span></div>
+              <span class="ep-tag">41 ep</span>
+            </div>
+            <div class="real-video-wrap">
+              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_bowl.jpg">
+                <source src="static/videos/real/bowl.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="real-stats-line"><span><strong>91.1%</strong> Overall</span><span>93.3% G &middot; 96.7% S</span></div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-head">
+              <div class="obj-title-wrap"><img class="obj-avatar" src="static/images/object_dish.jpg" alt="" /><span class="obj-name">Serving Dish</span></div>
+              <span class="ep-tag">49 ep</span>
+            </div>
+            <div class="real-video-wrap">
+              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_dish.jpg">
+                <source src="static/videos/real/dish.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="real-stats-line"><span><strong>93.3%</strong> Overall</span><span>97.8% G &middot; 93.3% S</span></div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-head">
+              <div class="obj-title-wrap"><img class="obj-avatar" src="static/images/object_mug.jpg" alt="" /><span class="obj-name">Mug</span></div>
+              <span class="ep-tag">42 ep</span>
+            </div>
+            <div class="real-video-wrap">
+              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_mug.jpg">
+                <source src="static/videos/real/mug.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="real-stats-line"><span><strong>93.3%</strong> Overall</span><span>95.6% G &middot; 96.7% S</span></div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-head">
+              <div class="obj-title-wrap"><img class="obj-avatar" src="static/images/object_wineglass.jpg" alt="" /><span class="obj-name">Wineglass</span></div>
+              <span class="ep-tag">49 ep</span>
+            </div>
+            <div class="real-video-wrap">
+              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_wineglass.jpg">
+                <source src="static/videos/real/wineglass.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="real-stats-line"><span><strong>92.2%</strong> Overall</span><span>97.8% G &middot; 94.4% S</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Occlusion Comparison -->
+    <section id="occlusion" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Visual Occlusion</h2>
+          <span class="section-meta">Visual-Reward (AV &rarr; V) vs. Audio-Reward (AV &rarr; A, Ours)</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="tab-group" role="tablist" aria-label="Occlusion object selection">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-occlusion-tab="bowl"><img class="tab-avatar" src="static/images/object_bowl.jpg" alt="" /><span>Round Bowl</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-occlusion-tab="mug"><img class="tab-avatar" src="static/images/object_mug.jpg" alt="" /><span>Mug</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-occlusion-tab="dish"><img class="tab-avatar" src="static/images/object_dish.jpg" alt="" /><span>Serving Dish</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-occlusion-tab="wineglass"><img class="tab-avatar" src="static/images/object_wineglass.jpg" alt="" /><span>Wineglass</span></button>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Wrist camera layout">
+            <span class="seg-label">Wrist:</span>
+            <button class="seg-btn is-active" type="button" aria-pressed="true" data-wrist-mode="pip">PiP</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-wrist-mode="side">Side-by-Side</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-wrist-mode="hide">Hide</button>
+          </div>
+        </div>
+
+        <div class="occlusion-panel" data-occlusion-panel="bowl">
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Visual-Reward (AV &rarr; V)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>15.6%</strong></span><span class="mono-tag">Peak &minus;5.4 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_visual.jpg"><source src="static/videos/occlusion/bowl_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_visual_wrist.jpg"><source src="static/videos/occlusion/bowl_visual_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Audio-Reward (AV &rarr; A, Ours)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>88.9%</strong></span><span class="mono-tag is-ours">Peak &minus;23.9 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_audio.jpg"><source src="static/videos/occlusion/bowl_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_audio_wrist.jpg"><source src="static/videos/occlusion/bowl_audio_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="occlusion-panel" data-occlusion-panel="mug" hidden>
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Visual-Reward (AV &rarr; V)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>21.1%</strong></span><span class="mono-tag">Peak &minus;2.8 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_visual.jpg"><source src="static/videos/occlusion/mug_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_visual_wrist.jpg"><source src="static/videos/occlusion/mug_visual_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Audio-Reward (AV &rarr; A, Ours)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>82.2%</strong></span><span class="mono-tag is-ours">Peak &minus;21.6 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_audio.jpg"><source src="static/videos/occlusion/mug_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_audio_wrist.jpg"><source src="static/videos/occlusion/mug_audio_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="occlusion-panel" data-occlusion-panel="dish" hidden>
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Visual-Reward (AV &rarr; V)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>25.6%</strong></span><span class="mono-tag">Peak &minus;3.1 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_visual.jpg"><source src="static/videos/occlusion/dish_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_visual_wrist.jpg"><source src="static/videos/occlusion/dish_visual_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Audio-Reward (AV &rarr; A, Ours)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>85.6%</strong></span><span class="mono-tag is-ours">Peak &minus;14.7 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_audio.jpg"><source src="static/videos/occlusion/dish_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_audio_wrist.jpg"><source src="static/videos/occlusion/dish_audio_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="occlusion-panel" data-occlusion-panel="wineglass" hidden>
+          <div class="compare-grid">
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Visual-Reward (AV &rarr; V)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>6.7%</strong></span><span class="mono-tag">Peak &minus;9.0 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_visual.jpg"><source src="static/videos/occlusion/wineglass_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_visual_wrist.jpg"><source src="static/videos/occlusion/wineglass_visual_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+            <article class="compare-card">
+              <div class="compare-head">
+                <h3 class="compare-title">Audio-Reward (AV &rarr; A, Ours)</h3>
+                <div class="compare-inline-stats"><span>Overall <strong>86.7%</strong></span><span class="mono-tag is-ours">Peak &minus;24.1 dB</span></div>
+              </div>
+              <div class="occlusion-media mode-pip">
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_audio.jpg"><source src="static/videos/occlusion/wineglass_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_audio_wrist.jpg"><source src="static/videos/occlusion/wineglass_audio_wrist.mp4" type="video/mp4" /></video></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ReCAudio Contact Audio Synthesis (Single Side-by-Side Row) -->
+    <section id="recaudio" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">ReCAudio Synthesis</h2>
+          <span class="section-meta">Sim Onset MAE: 7.01 ms vs. 108.05 ms &middot; Loudness MAE: 0.80 dB vs. 17.04 dB</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="tab-group" role="tablist" aria-label="ReCAudio object selection">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-rec-obj="bowl"><img class="tab-avatar" src="static/images/object_bowl.jpg" alt="" /><span>Round Bowl</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-rec-obj="dish"><img class="tab-avatar" src="static/images/object_dish.jpg" alt="" /><span>Serving Dish</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-rec-obj="mug"><img class="tab-avatar" src="static/images/object_mug.jpg" alt="" /><span>Mug</span></button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-rec-obj="wineglass"><img class="tab-avatar" src="static/images/object_wineglass.jpg" alt="" /><span>Wineglass</span></button>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Release height selection">
+            <span class="seg-label">Release:</span>
+            <button class="seg-btn is-active" type="button" aria-pressed="true" data-rec-height="high">High</button>
+            <button class="seg-btn" type="button" aria-pressed="false" data-rec-height="low">Low</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-head">
+              <h3 class="compare-title">MMAudio (Baseline)</h3>
+              <div class="compare-inline-stats"><span>Event F1 <strong>28.6%</strong></span><span class="mono-tag">Policy 0.7%</span></div>
+            </div>
+            <video id="rec-video-mmaudio" class="recaudio-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/recaudio_high_bowl_mmaudio.jpg">
+              <source id="rec-src-mmaudio" src="static/videos/recaudio/high_bowl_mmaudio.mp4" type="video/mp4" />
+            </video>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-head">
+              <h3 class="compare-title">ReCAudio (Ours)</h3>
+              <div class="compare-inline-stats"><span>Event F1 <strong>100.0%</strong></span><span class="mono-tag is-ours">Policy 91.7%</span></div>
+            </div>
+            <video id="rec-video-recaudio" class="recaudio-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/recaudio_high_bowl_recaudio.jpg">
+              <source id="rec-src-recaudio" src="static/videos/recaudio/high_bowl_recaudio.mp4" type="video/mp4" />
+            </video>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">Quantitative Results</h2>
+          <span class="section-meta">Tables 1&ndash;5 &amp; Policy Learning Curves</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="tab-group" role="tablist" aria-label="Result table tabs">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-table-tab="real">Real-World (Tab. 5)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="audio">Audio Gen. (Tab. 1)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="policy">Policy Utility (Tab. 3&ndash;4)</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="ablation">Ablation (Tab. 2)</button>
+          </div>
+          <button id="toggle-all-tables" class="show-all-btn" type="button" aria-pressed="false">Show All Tables</button>
+        </div>
+
+        <!-- Table 5 -->
+        <div class="table-panel" data-table-panel="real">
+          <div class="table-card">
+            <div class="table-card-head">
+              <p class="table-caption"><strong>Table 5.</strong> Real-world reward-transfer results (Sim &rarr; Real; A: Audio, V: Vision, AV: Audio-Visual).</p>
+              <div class="table-legend" aria-label="Object order">
+                <span class="legend-item"><img src="static/images/object_bowl.jpg" alt="" />Bowl</span>
+                <span class="legend-item"><img src="static/images/object_dish.jpg" alt="" />Dish</span>
+                <span class="legend-item"><img src="static/images/object_mug.jpg" alt="" />Mug</span>
+                <span class="legend-item"><img src="static/images/object_wineglass.jpg" alt="" />Wineglass</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="booktabs">
+                <thead>
+                  <tr>
+                    <th>Setting (Sim &rarr; Real)</th>
+                    <th class="num">Episodes &darr;</th>
+                    <th class="num">Gentle (%) &uarr;</th>
+                    <th class="num">Stable (%) &uarr;</th>
+                    <th class="num">Overall (%) &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-ours">
+                    <td>A &rarr; A (Ours)</td>
+                    <td class="num">41 / 49 / 42 / 49</td>
+                    <td class="num"><span class="best">93.33 / 97.78 / 95.56 / 97.78</span></td>
+                    <td class="num"><span class="best">96.67 / 93.33 / 96.67 / 94.44</span></td>
+                    <td class="num"><span class="best">91.11 / 93.33 / 93.33 / 92.22</span></td>
+                  </tr>
+                  <tr>
+                    <td>A &rarr; AV</td>
+                    <td class="num">81 / 93 / 91 / 143</td>
+                    <td class="num">86.67 / 84.44 / 78.89 / 88.89</td>
+                    <td class="num">82.22 / 85.56 / 85.56 / 90.00</td>
+                    <td class="num">81.11 / 83.33 / 73.33 / 83.33</td>
+                  </tr>
+                  <tr>
+                    <td>V &rarr; A</td>
+                    <td class="num">103 / 112 / 93 / 117</td>
+                    <td class="num">85.56 / 86.67 / 80.00 / 84.44</td>
+                    <td class="num">93.33 / 88.89 / 84.44 / 85.56</td>
+                    <td class="num">82.22 / 83.33 / 75.56 / 80.00</td>
+                  </tr>
+                  <tr>
+                    <td>V &rarr; V</td>
+                    <td class="num">38 / 37 / 26 / 55</td>
+                    <td class="num">46.67 / 52.22 / 66.67 / 47.78</td>
+                    <td class="num">38.89 / 43.33 / 54.44 / 35.56</td>
+                    <td class="num">32.22 / 34.44 / 41.11 / 28.89</td>
+                  </tr>
+                  <tr>
+                    <td>AV &rarr; A</td>
+                    <td class="num">52 / 51 / 56 / 69</td>
+                    <td class="num">91.11 / 91.11 / 94.44 / 95.56</td>
+                    <td class="num">95.56 / 94.44 / 93.33 / 95.56</td>
+                    <td class="num">90.00 / 88.89 / 88.89 / 94.44</td>
+                  </tr>
+                  <tr class="row-occ">
+                    <td><strong>AV &rarr; A (occlusion)</strong></td>
+                    <td class="num">75 / 64 / 69 / 95</td>
+                    <td class="num"><span class="best">91.11 / 87.78 / 87.78 / 87.78</span></td>
+                    <td class="num"><span class="best">92.22 / 91.11 / 92.22 / 90.00</span></td>
+                    <td class="num"><span class="best">88.89 / 85.56 / 82.22 / 86.67</span></td>
+                  </tr>
+                  <tr>
+                    <td>AV &rarr; V</td>
+                    <td class="num">49 / 46 / 37 / 70</td>
+                    <td class="num">43.33 / 42.22 / 62.22 / 43.33</td>
+                    <td class="num">36.67 / 40.00 / 48.89 / 38.89</td>
+                    <td class="num">27.78 / 31.11 / 38.89 / 30.00</td>
+                  </tr>
+                  <tr class="row-occ">
+                    <td>AV &rarr; V (occlusion)</td>
+                    <td class="num">67 / 52 / 46 / 76</td>
+                    <td class="num">28.89 / 35.56 / 32.22 / 21.11</td>
+                    <td class="num">21.11 / 36.67 / 24.44 / 13.33</td>
+                    <td class="num">15.56 / 25.56 / 21.11 / 6.67</td>
+                  </tr>
+                  <tr>
+                    <td>AV &rarr; AV</td>
+                    <td class="num">69 / 67 / 86 / 74</td>
+                    <td class="num">88.89 / 87.78 / 91.11 / 92.22</td>
+                    <td class="num">96.67 / 91.11 / 85.56 / 88.89</td>
+                    <td class="num">86.67 / 84.44 / 81.11 / 84.44</td>
+                  </tr>
+                  <tr class="row-occ">
+                    <td>AV &rarr; AV (occlusion)</td>
+                    <td class="num">241 / 235 / 165 / 274</td>
+                    <td class="num">77.78 / 75.56 / 67.78 / 76.67</td>
+                    <td class="num">72.22 / 66.67 / 74.44 / 71.11</td>
+                    <td class="num">64.44 / 57.78 / 63.33 / 61.11</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sub-note">Order: Round Bowl / Serving Dish / Mug / Wineglass. Shaded rows denote visual occlusion.</p>
+          </div>
+        </div>
+
+        <!-- Table 1 -->
+        <div class="table-panel" data-table-panel="audio" hidden>
+          <div class="table-card">
+            <div class="table-card-head">
+              <p class="table-caption"><strong>Table 1.</strong> Comparison of contact-audio generation methods (Sim / Real).</p>
+            </div>
+            <div class="table-scroll">
+              <table class="booktabs">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th class="num">Onset MAE (ms) &darr;</th>
+                    <th class="num">Acc@20ms (%) &uarr;</th>
+                    <th class="num">Acc@80ms (%) &uarr;</th>
+                    <th class="num">Acc@100ms (%) &uarr;</th>
+                    <th class="num">Event F1 (%) &uarr;</th>
+                    <th class="num">DeSync &darr;</th>
+                    <th class="num">Loud. MAE (dB) &darr;</th>
+                    <th class="num">FAD &darr;</th>
+                    <th class="num">CLAP-A &uarr;</th>
+                    <th class="num">IB-Score &uarr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>FoleyCrafter</td>
+                    <td class="num">86.23 / 81.01</td>
+                    <td class="num">12.10 / 20.06</td>
+                    <td class="num">46.50 / 30.57</td>
+                    <td class="num">56.69 / 44.27</td>
+                    <td class="num">13.59 / 0.62</td>
+                    <td class="num">0.57 / 0.54</td>
+                    <td class="num">15.91 / 29.17</td>
+                    <td class="num">1.02 / 1.40</td>
+                    <td class="num">&minus;2.81 / &minus;0.38</td>
+                    <td class="num">10.27 / 11.19</td>
+                  </tr>
+                  <tr>
+                    <td>FRIEREN</td>
+                    <td class="num">98.03 / 98.87</td>
+                    <td class="num">9.87 / 0.32</td>
+                    <td class="num">35.45 / 24.20</td>
+                    <td class="num">46.18 / 43.63</td>
+                    <td class="num">18.91 / 0.50</td>
+                    <td class="num">0.65 / 0.66</td>
+                    <td class="num">18.93 / 52.79</td>
+                    <td class="num">1.20 / 1.32</td>
+                    <td class="num">&minus;3.34 / &minus;7.59</td>
+                    <td class="num">9.24 / 13.27</td>
+                  </tr>
+                  <tr>
+                    <td>MultiGen</td>
+                    <td class="num">112.81 / 107.76</td>
+                    <td class="num">6.69 / 5.10</td>
+                    <td class="num">25.58 / 27.07</td>
+                    <td class="num">31.85 / 35.99</td>
+                    <td class="num">8.67 / 31.77</td>
+                    <td class="num">0.75 / 0.72</td>
+                    <td class="num">12.62 / 16.90</td>
+                    <td class="num">0.99 / 0.89</td>
+                    <td class="num">13.19 / 21.62</td>
+                    <td class="num">12.91 / 15.11</td>
+                  </tr>
+                  <tr>
+                    <td>MMAudio</td>
+                    <td class="num">108.05 / 69.72</td>
+                    <td class="num">0.00 / 3.82</td>
+                    <td class="num">28.03 / 62.74</td>
+                    <td class="num">54.46 / 63.38</td>
+                    <td class="num">28.59 / 40.00</td>
+                    <td class="num">0.72 / 0.46</td>
+                    <td class="num">17.04 / 21.43</td>
+                    <td class="num">1.33 / 1.24</td>
+                    <td class="num">&minus;8.95 / &minus;2.06</td>
+                    <td class="num">11.62 / 16.23</td>
+                  </tr>
+                  <tr class="row-ours">
+                    <td>ReCAudio (ours)</td>
+                    <td class="num"><span class="best">7.01 / 1.61</span></td>
+                    <td class="num"><span class="best">94.90 / 100.00</span></td>
+                    <td class="num"><span class="best">100.00 / 100.00</span></td>
+                    <td class="num"><span class="best">100.00 / 100.00</span></td>
+                    <td class="num"><span class="best">100.00 / 100.00</span></td>
+                    <td class="num"><span class="best">0.05 / 0.01</span></td>
+                    <td class="num"><span class="best">0.80 / 0.71</span></td>
+                    <td class="num"><span class="best">0.88 / 0.74</span></td>
+                    <td class="num"><span class="best">30.25 / 37.25</span></td>
+                    <td class="num"><span class="best">13.62 / 23.09</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tables 3 & 4 -->
+        <div class="table-panel" data-table-panel="policy" hidden>
+          <div class="dual-table-grid">
+            <div class="table-card">
+              <div class="table-card-head">
+                <p class="table-caption"><strong>Table 3.</strong> Downstream policy performance by audio generator.</p>
+              </div>
+              <div class="table-scroll">
+                <table class="booktabs">
+                  <thead>
+                    <tr>
+                      <th>Generator</th>
+                      <th class="num">Gentle / Stable / Overall (%) &uarr;</th>
+                      <th class="num">Reward &uarr;</th>
+                      <th class="num">Drop (mm) &darr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>FoleyCrafter</td><td class="num">0.00 / 0.33 / 0.00</td><td class="num">&minus;11.06</td><td class="num">60.38</td></tr>
+                    <tr><td>FRIEREN</td><td class="num">0.00 / 0.00 / 0.00</td><td class="num">&minus;9.94</td><td class="num">56.26</td></tr>
+                    <tr><td>MultiGen</td><td class="num">6.67 / 3.67 / 2.33</td><td class="num">&minus;10.51</td><td class="num">61.27</td></tr>
+                    <tr><td>MMAudio</td><td class="num">2.67 / 3.33 / 0.67</td><td class="num">&minus;10.85</td><td class="num">62.14</td></tr>
+                    <tr class="row-ours">
+                      <td>ReCAudio (ours)</td>
+                      <td class="num"><span class="best">98.67 / 93.33 / 91.67</span></td>
+                      <td class="num"><span class="best">18.60</span></td>
+                      <td class="num"><span class="best">1.12</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-card-head">
+                <p class="table-caption"><strong>Table 4.</strong> Cross-criterion evaluation (Gentle / Stable / Overall %).</p>
+              </div>
+              <div class="table-scroll">
+                <table class="booktabs">
+                  <thead>
+                    <tr>
+                      <th>Training Reward</th>
+                      <th class="num">Audio Criterion &uarr;</th>
+                      <th class="num">Physics Criterion &uarr;</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-ours">
+                      <td>Contact Audio (Ours)</td>
+                      <td class="num">98.33 / 96.67 / 96.67</td>
+                      <td class="num">98.33 / 96.67 / 95.00</td>
+                    </tr>
+                    <tr>
+                      <td>MuJoCo Physics</td>
+                      <td class="num">100.00 / 98.33 / 98.33</td>
+                      <td class="num">100.00 / 100.00 / 100.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 2 -->
+        <div class="table-panel" data-table-panel="ablation" hidden>
+          <div class="table-card">
+            <div class="table-card-head">
+              <p class="table-caption"><strong>Table 2.</strong> Ablation of ReCAudio components and objectives (Sim / Real).</p>
+            </div>
+            <div class="table-scroll">
+              <table class="booktabs">
+                <thead>
+                  <tr>
+                    <th>Variant</th>
+                    <th class="num">Onset MAE (ms) &darr;</th>
+                    <th class="num">Event F1 (%) &uarr;</th>
+                    <th class="num">Height-Loudness &rho; &uarr;</th>
+                    <th class="num">Loudness MAE (dB) &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>MMAudio (backbone)</td><td class="num">108.05 / 69.72</td><td class="num">28.59 / 40.00</td><td class="num">0.74 / 0.10</td><td class="num">17.04 / 21.43</td></tr>
+                  <tr><td>w/o COH</td><td class="num">131.32 / 55.98</td><td class="num">12.74 / 13.81</td><td class="num">0.83 / 0.81</td><td class="num">4.15 / 3.93</td></tr>
+                  <tr><td>w/o EALM</td><td class="num">7.02 / 1.61</td><td class="num">100.00 / 100.00</td><td class="num">0.46 / 0.48</td><td class="num">2.56 / 2.47</td></tr>
+                  <tr><td>w/o ELC</td><td class="num">6.56 / 1.61</td><td class="num">100.00 / 100.00</td><td class="num">0.87 / 0.84</td><td class="num">4.32 / 4.08</td></tr>
+                  <tr><td>w/o onset loss</td><td class="num">55.89 / 115.15</td><td class="num">82.48 / 71.56</td><td class="num">0.92 / 0.94</td><td class="num">5.67 / 5.23</td></tr>
+                  <tr><td>w/o calibration loss</td><td class="num">43.28 / 17.79</td><td class="num">89.17 / 86.05</td><td class="num">0.94 / 0.97</td><td class="num">13.47 / 10.35</td></tr>
+                  <tr><td>w/o height-rank loss</td><td class="num">16.09 / 7.88</td><td class="num">94.90 / 96.94</td><td class="num">0.82 / 0.78</td><td class="num">10.01 / 10.40</td></tr>
+                  <tr class="row-ours">
+                    <td>ReCAudio (ours)</td>
+                    <td class="num"><span class="best">7.01 / 1.61</span></td>
+                    <td class="num"><span class="best">100.00 / 100.00</span></td>
+                    <td class="num"><span class="best">0.95 / 0.97</span></td>
+                    <td class="num"><span class="best">0.80 / 0.71</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-card figure-compact results-figure">
+          <img class="zoomable-figure" src="static/images/fig5_policy_reward.png" alt="Policy learning curves and contact-audio reward component ablation" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Policy Learning &amp; Reward Ablation.</strong> (a) Joint vs. gentle-to-stable SAC, with and without CEM-guided exploration. (b) Ablation of individual contact-audio reward components.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-title">BibTeX</h2>
+        </div>
+        <div class="bibtex-card">
+          <div class="bibtex-header">
+            <span>Citation</span>
+            <button id="copy-bibtex" class="copy-btn" type="button">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-code" class="bibtex-code">@inproceedings{wang2027sound2place,
+  title     = {Sound2Place: Learning Gentle and Stable Robotic Placement from Contact Audio Rewards},
+  author    = {Wang, Chenyu and Li, Yidi and Qin, Liang and Shi, Yi and
+               Guo, Yanwen and Kanoulas, Dimitrios and Wan, Weiwei and Harada, Kensuke},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+        </div>
+        <p class="ack-line">
+          <strong>Acknowledgments:</strong> Supported by the National Natural Science Foundation of China (62403345) and the Shanxi Provincial Department of Science and Technology Basic Research Project (202403021212174).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Sound2Place &middot; AAAI 2027 &middot; Taiyuan University of Technology, Osaka University, Nanjing University, University College London &amp; Archimedes / Athena RC</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged figure preview">
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="static/js/main.js"></script>
+</body>
+</html>
