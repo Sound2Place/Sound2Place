@@ -413,17 +413,15 @@
       <div class="container">
         <div class="section-bar">
           <h2 class="section-title">Quantitative Results</h2>
-          <span class="section-meta">Tables 1&ndash;5 &amp; Policy Learning Curves</span>
+          <span class="section-meta">Real-World Transfer &middot; Audio Generation &middot; Policy Learning</span>
         </div>
 
         <div class="controls-bar">
           <div class="tab-group" role="tablist" aria-label="Result table tabs">
             <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-table-tab="real">Real-World (Tab. 5)</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="audio">Audio Gen. (Tab. 1)</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="policy">Policy Utility (Tab. 3&ndash;4)</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-table-tab="ablation">Ablation (Tab. 2)</button>
           </div>
-          <button id="toggle-all-tables" class="show-all-btn" type="button" aria-pressed="false">Show All Tables</button>
+          <button id="toggle-all-tables" class="show-all-btn" type="button" aria-pressed="false">Show Both</button>
         </div>
 
         <!-- Table 5 -->
@@ -615,108 +613,6 @@
                     <td class="num"><span class="best">0.88 / 0.74</span></td>
                     <td class="num"><span class="best">30.25 / 37.25</span></td>
                     <td class="num"><span class="best">13.62 / 23.09</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tables 3 & 4 -->
-        <div class="table-panel" data-table-panel="policy" hidden>
-          <div class="dual-table-grid">
-            <div class="table-card">
-              <div class="table-card-head">
-                <p class="table-caption"><strong>Table 3.</strong> Downstream policy performance by audio generator.</p>
-              </div>
-              <div class="table-scroll">
-                <table class="booktabs">
-                  <thead>
-                    <tr>
-                      <th>Generator</th>
-                      <th class="num">Gentle / Stable / Overall (%) &uarr;</th>
-                      <th class="num">Reward &uarr;</th>
-                      <th class="num">Drop (mm) &darr;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>FoleyCrafter</td><td class="num">0.00 / 0.33 / 0.00</td><td class="num">&minus;11.06</td><td class="num">60.38</td></tr>
-                    <tr><td>FRIEREN</td><td class="num">0.00 / 0.00 / 0.00</td><td class="num">&minus;9.94</td><td class="num">56.26</td></tr>
-                    <tr><td>MultiGen</td><td class="num">6.67 / 3.67 / 2.33</td><td class="num">&minus;10.51</td><td class="num">61.27</td></tr>
-                    <tr><td>MMAudio</td><td class="num">2.67 / 3.33 / 0.67</td><td class="num">&minus;10.85</td><td class="num">62.14</td></tr>
-                    <tr class="row-ours">
-                      <td>ReCAudio (ours)</td>
-                      <td class="num"><span class="best">98.67 / 93.33 / 91.67</span></td>
-                      <td class="num"><span class="best">18.60</span></td>
-                      <td class="num"><span class="best">1.12</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="table-card">
-              <div class="table-card-head">
-                <p class="table-caption"><strong>Table 4.</strong> Cross-criterion evaluation (Gentle / Stable / Overall %).</p>
-              </div>
-              <div class="table-scroll">
-                <table class="booktabs">
-                  <thead>
-                    <tr>
-                      <th>Training Reward</th>
-                      <th class="num">Audio Criterion &uarr;</th>
-                      <th class="num">Physics Criterion &uarr;</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr class="row-ours">
-                      <td>Contact Audio (Ours)</td>
-                      <td class="num">98.33 / 96.67 / 96.67</td>
-                      <td class="num">98.33 / 96.67 / 95.00</td>
-                    </tr>
-                    <tr>
-                      <td>MuJoCo Physics</td>
-                      <td class="num">100.00 / 98.33 / 98.33</td>
-                      <td class="num">100.00 / 100.00 / 100.00</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Table 2 -->
-        <div class="table-panel" data-table-panel="ablation" hidden>
-          <div class="table-card">
-            <div class="table-card-head">
-              <p class="table-caption"><strong>Table 2.</strong> Ablation of ReCAudio components and objectives (Sim / Real).</p>
-            </div>
-            <div class="table-scroll">
-              <table class="booktabs">
-                <thead>
-                  <tr>
-                    <th>Variant</th>
-                    <th class="num">Onset MAE (ms) &darr;</th>
-                    <th class="num">Event F1 (%) &uarr;</th>
-                    <th class="num">Height-Loudness &rho; &uarr;</th>
-                    <th class="num">Loudness MAE (dB) &darr;</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>MMAudio (backbone)</td><td class="num">108.05 / 69.72</td><td class="num">28.59 / 40.00</td><td class="num">0.74 / 0.10</td><td class="num">17.04 / 21.43</td></tr>
-                  <tr><td>w/o COH</td><td class="num">131.32 / 55.98</td><td class="num">12.74 / 13.81</td><td class="num">0.83 / 0.81</td><td class="num">4.15 / 3.93</td></tr>
-                  <tr><td>w/o EALM</td><td class="num">7.02 / 1.61</td><td class="num">100.00 / 100.00</td><td class="num">0.46 / 0.48</td><td class="num">2.56 / 2.47</td></tr>
-                  <tr><td>w/o ELC</td><td class="num">6.56 / 1.61</td><td class="num">100.00 / 100.00</td><td class="num">0.87 / 0.84</td><td class="num">4.32 / 4.08</td></tr>
-                  <tr><td>w/o onset loss</td><td class="num">55.89 / 115.15</td><td class="num">82.48 / 71.56</td><td class="num">0.92 / 0.94</td><td class="num">5.67 / 5.23</td></tr>
-                  <tr><td>w/o calibration loss</td><td class="num">43.28 / 17.79</td><td class="num">89.17 / 86.05</td><td class="num">0.94 / 0.97</td><td class="num">13.47 / 10.35</td></tr>
-                  <tr><td>w/o height-rank loss</td><td class="num">16.09 / 7.88</td><td class="num">94.90 / 96.94</td><td class="num">0.82 / 0.78</td><td class="num">10.01 / 10.40</td></tr>
-                  <tr class="row-ours">
-                    <td>ReCAudio (ours)</td>
-                    <td class="num"><span class="best">7.01 / 1.61</span></td>
-                    <td class="num"><span class="best">100.00 / 100.00</span></td>
-                    <td class="num"><span class="best">0.95 / 0.97</span></td>
-                    <td class="num"><span class="best">0.80 / 0.71</span></td>
                   </tr>
                 </tbody>
               </table>

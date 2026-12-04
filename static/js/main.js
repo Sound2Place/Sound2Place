@@ -226,7 +226,7 @@
     });
     if (showAllBtn) {
       showAllBtn.setAttribute("aria-pressed", String(showAllTables));
-      showAllBtn.textContent = showAllTables ? "Tabbed View" : "Show All Tables";
+      showAllBtn.textContent = showAllTables ? "Tabbed View" : "Show Both";
     }
   }
 
