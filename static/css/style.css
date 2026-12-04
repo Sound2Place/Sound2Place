@@ -950,6 +950,7 @@ button { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 780px) {
   .title-br { display: none; }
+  .affiliations-list span { white-space: normal; }
   .nav-toggle { display: inline-flex; align-items: center; }
   .nav-links {
     display: none;
