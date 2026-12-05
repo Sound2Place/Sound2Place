@@ -123,6 +123,10 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 14px;
 }
 
+.section-bar.is-centered {
+  justify-content: center;
+}
+
 .section-title {
   margin: 0;
   font-size: 1.4rem;

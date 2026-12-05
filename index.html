@@ -118,12 +118,11 @@
     <!-- Demo Video -->
     <section id="video" class="section">
       <div class="container">
-        <div class="section-bar">
+        <div class="section-bar is-centered">
           <h2 class="section-title">Video Overview</h2>
-          <span class="section-meta">4:49 &middot; 1080p &middot; Contact Audio</span>
         </div>
         <div class="demo-video-frame">
-          <video class="demo-video-el audio-video" controls playsinline preload="metadata" poster="static/videos/posters/full_demo.jpg">
+          <video class="demo-video-el audio-video" controls playsinline preload="none" poster="static/videos/posters/full_demo.jpg">
             <source src="static/videos/full_demo.mp4" type="video/mp4" />
           </video>
         </div>
@@ -165,7 +164,7 @@
         </div>
 
         <figure class="figure-card">
-          <img class="zoomable-figure" src="static/images/fig3_recaudio.png" alt="Overview of ReCAudio architecture" loading="lazy" />
+          <img class="zoomable-figure" src="static/images/fig3_recaudio.png" alt="Overview of ReCAudio architecture" />
           <figcaption class="figure-caption">
             <strong>ReCAudio Architecture.</strong> Event-aware loudness modulation (EALM), auxiliary onset supervision (COH, removed at inference), and event loudness calibration (ELC) preserve reward-critical timing and impact loudness in simulation.
           </figcaption>
@@ -187,7 +186,7 @@
               <span class="ep-tag">41 ep</span>
             </div>
             <div class="real-video-wrap">
-              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_bowl.jpg">
+              <video class="real-video audio-video" controls playsinline preload="none" poster="static/videos/posters/real_bowl.jpg">
                 <source src="static/videos/real/bowl.mp4" type="video/mp4" />
               </video>
             </div>
@@ -200,7 +199,7 @@
               <span class="ep-tag">49 ep</span>
             </div>
             <div class="real-video-wrap">
-              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_dish.jpg">
+              <video class="real-video audio-video" controls playsinline preload="none" poster="static/videos/posters/real_dish.jpg">
                 <source src="static/videos/real/dish.mp4" type="video/mp4" />
               </video>
             </div>
@@ -213,7 +212,7 @@
               <span class="ep-tag">42 ep</span>
             </div>
             <div class="real-video-wrap">
-              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_mug.jpg">
+              <video class="real-video audio-video" controls playsinline preload="none" poster="static/videos/posters/real_mug.jpg">
                 <source src="static/videos/real/mug.mp4" type="video/mp4" />
               </video>
             </div>
@@ -226,7 +225,7 @@
               <span class="ep-tag">49 ep</span>
             </div>
             <div class="real-video-wrap">
-              <video class="real-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/real_wineglass.jpg">
+              <video class="real-video audio-video" controls playsinline preload="none" poster="static/videos/posters/real_wineglass.jpg">
                 <source src="static/videos/real/wineglass.mp4" type="video/mp4" />
               </video>
             </div>
@@ -267,8 +266,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>15.6%</strong></span><span class="mono-tag">Peak &minus;5.4 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_visual.jpg"><source src="static/videos/occlusion/bowl_visual.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_visual_wrist.jpg"><source src="static/videos/occlusion/bowl_visual_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_bowl_visual.jpg"><source src="static/videos/occlusion/bowl_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_bowl_visual_wrist.jpg"><source src="static/videos/occlusion/bowl_visual_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
             <article class="compare-card">
@@ -277,8 +276,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>88.9%</strong></span><span class="mono-tag is-ours">Peak &minus;23.9 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_audio.jpg"><source src="static/videos/occlusion/bowl_audio.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_bowl_audio_wrist.jpg"><source src="static/videos/occlusion/bowl_audio_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_bowl_audio.jpg"><source src="static/videos/occlusion/bowl_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_bowl_audio_wrist.jpg"><source src="static/videos/occlusion/bowl_audio_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
           </div>
@@ -292,8 +291,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>21.1%</strong></span><span class="mono-tag">Peak &minus;2.8 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_visual.jpg"><source src="static/videos/occlusion/mug_visual.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_visual_wrist.jpg"><source src="static/videos/occlusion/mug_visual_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_mug_visual.jpg"><source src="static/videos/occlusion/mug_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_mug_visual_wrist.jpg"><source src="static/videos/occlusion/mug_visual_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
             <article class="compare-card">
@@ -302,8 +301,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>82.2%</strong></span><span class="mono-tag is-ours">Peak &minus;21.6 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_audio.jpg"><source src="static/videos/occlusion/mug_audio.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_mug_audio_wrist.jpg"><source src="static/videos/occlusion/mug_audio_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_mug_audio.jpg"><source src="static/videos/occlusion/mug_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_mug_audio_wrist.jpg"><source src="static/videos/occlusion/mug_audio_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
           </div>
@@ -317,8 +316,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>25.6%</strong></span><span class="mono-tag">Peak &minus;3.1 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_visual.jpg"><source src="static/videos/occlusion/dish_visual.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_visual_wrist.jpg"><source src="static/videos/occlusion/dish_visual_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_dish_visual.jpg"><source src="static/videos/occlusion/dish_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_dish_visual_wrist.jpg"><source src="static/videos/occlusion/dish_visual_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
             <article class="compare-card">
@@ -327,8 +326,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>85.6%</strong></span><span class="mono-tag is-ours">Peak &minus;14.7 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_audio.jpg"><source src="static/videos/occlusion/dish_audio.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_dish_audio_wrist.jpg"><source src="static/videos/occlusion/dish_audio_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_dish_audio.jpg"><source src="static/videos/occlusion/dish_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_dish_audio_wrist.jpg"><source src="static/videos/occlusion/dish_audio_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
           </div>
@@ -342,8 +341,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>6.7%</strong></span><span class="mono-tag">Peak &minus;9.0 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_visual.jpg"><source src="static/videos/occlusion/wineglass_visual.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_visual_wrist.jpg"><source src="static/videos/occlusion/wineglass_visual_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_wineglass_visual.jpg"><source src="static/videos/occlusion/wineglass_visual.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_wineglass_visual_wrist.jpg"><source src="static/videos/occlusion/wineglass_visual_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
             <article class="compare-card">
@@ -352,8 +351,8 @@
                 <div class="compare-inline-stats"><span>Overall <strong>86.7%</strong></span><span class="mono-tag is-ours">Peak &minus;24.1 dB</span></div>
               </div>
               <div class="occlusion-media mode-pip">
-                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_audio.jpg"><source src="static/videos/occlusion/wineglass_audio.mp4" type="video/mp4" /></video></div>
-                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="metadata" poster="static/videos/posters/occlusion_wineglass_audio_wrist.jpg"><source src="static/videos/occlusion/wineglass_audio_wrist.mp4" type="video/mp4" /></video></div>
+                <div class="occ-main-wrap"><span class="cam-label">Third-Person</span><video class="occ-main-video audio-video" data-sync-master controls playsinline preload="none" poster="static/videos/posters/occlusion_wineglass_audio.jpg"><source src="static/videos/occlusion/wineglass_audio.mp4" type="video/mp4" /></video></div>
+                <div class="occ-wrist-wrap"><span class="cam-label">Wrist</span><video class="occ-wrist-video" data-sync-slave muted playsinline preload="none" poster="static/videos/posters/occlusion_wineglass_audio_wrist.jpg"><source src="static/videos/occlusion/wineglass_audio_wrist.mp4" type="video/mp4" /></video></div>
               </div>
             </article>
           </div>
@@ -366,7 +365,6 @@
       <div class="container">
         <div class="section-bar">
           <h2 class="section-title">ReCAudio Synthesis</h2>
-          <span class="section-meta">Sim Onset MAE: 7.01 ms vs. 108.05 ms &middot; Loudness MAE: 0.80 dB vs. 17.04 dB</span>
         </div>
 
         <div class="controls-bar">
@@ -389,7 +387,7 @@
               <h3 class="compare-title">MMAudio (Baseline)</h3>
               <div class="compare-inline-stats"><span>Event F1 <strong>28.6%</strong></span><span class="mono-tag">Policy 0.7%</span></div>
             </div>
-            <video id="rec-video-mmaudio" class="recaudio-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/recaudio_high_bowl_mmaudio.jpg">
+            <video id="rec-video-mmaudio" class="recaudio-video audio-video" controls playsinline preload="none" poster="static/videos/posters/recaudio_high_bowl_mmaudio.jpg">
               <source id="rec-src-mmaudio" src="static/videos/recaudio/high_bowl_mmaudio.mp4" type="video/mp4" />
             </video>
           </article>
@@ -399,7 +397,7 @@
               <h3 class="compare-title">ReCAudio (Ours)</h3>
               <div class="compare-inline-stats"><span>Event F1 <strong>100.0%</strong></span><span class="mono-tag is-ours">Policy 91.7%</span></div>
             </div>
-            <video id="rec-video-recaudio" class="recaudio-video audio-video" controls playsinline preload="metadata" poster="static/videos/posters/recaudio_high_bowl_recaudio.jpg">
+            <video id="rec-video-recaudio" class="recaudio-video audio-video" controls playsinline preload="none" poster="static/videos/posters/recaudio_high_bowl_recaudio.jpg">
               <source id="rec-src-recaudio" src="static/videos/recaudio/high_bowl_recaudio.mp4" type="video/mp4" />
             </video>
           </article>
@@ -620,7 +618,7 @@
         </div>
 
         <figure class="figure-card figure-compact results-figure">
-          <img class="zoomable-figure" src="static/images/fig5_policy_reward.png" alt="Policy learning curves and contact-audio reward component ablation" loading="lazy" />
+          <img class="zoomable-figure" src="static/images/fig5_policy_reward.png" alt="Policy learning curves and contact-audio reward component ablation" />
           <figcaption class="figure-caption">
             <strong>Policy Learning &amp; Reward Ablation.</strong> (a) Joint vs. gentle-to-stable SAC, with and without CEM-guided exploration. (b) Ablation of individual contact-audio reward components.
           </figcaption>
